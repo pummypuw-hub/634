@@ -127,21 +127,19 @@ public class PostServiceImpl extends ServiceImpl<PostMapper, Post> implements Po
     public Page<Post> getRecommendPosts(Long userId, Integer page, Integer size) {
         Page<Post> postPage = new Page<>(page, size);
         
-        List<Follow> follows = followMapper.selectList(new LambdaQueryWrapper<Follow>()
-                .eq(Follow::getFollowerId, userId));
-        
-        List<Long> followedUserIds = follows.stream()
-                .map(Follow::getFollowingId)
-                .collect(Collectors.toList());
+        List<Long> followedUserIds = new ArrayList<>();
+        if (userId != null) {
+            List<Follow> follows = followMapper.selectList(new LambdaQueryWrapper<Follow>()
+                    .eq(Follow::getFollowerId, userId));
+            
+            followedUserIds = follows.stream()
+                    .map(Follow::getFollowingId)
+                    .collect(Collectors.toList());
+        }
         
         LambdaQueryWrapper<Post> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Post::getStatus, 1)
                 .eq(Post::getAuditStatus, 1);
-        
-        if (!followedUserIds.isEmpty()) {
-            wrapper.and(w -> w.in(Post::getUserId, followedUserIds)
-                    .or().apply("true"));
-        }
         
         wrapper.orderByDesc(Post::getCreatedAt);
         

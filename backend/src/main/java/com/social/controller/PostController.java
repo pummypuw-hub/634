@@ -58,7 +58,7 @@ public class PostController {
     }
 
     @GetMapping("/recommend")
-    public Result<Page<Post>> getRecommendPosts(@RequestAttribute("userId") Long userId,
+    public Result<Page<Post>> getRecommendPosts(@RequestAttribute(value = "userId", required = false) Long userId,
                                                   @RequestParam(defaultValue = "1") Integer page,
                                                   @RequestParam(defaultValue = "20") Integer size) {
         Page<Post> posts = postService.getRecommendPosts(userId, page, size);
