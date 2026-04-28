@@ -5,6 +5,16 @@
     <div class="main-content">
       <div class="container">
         <div class="search-header card">
+          <div class="search-header-left">
+            <el-button 
+              type="text" 
+              @click="goBack" 
+              class="back-btn"
+            >
+              <el-icon size="20"><ArrowLeft /></el-icon>
+            </el-button>
+          </div>
+          
           <el-input
             v-model="searchKeyword"
             placeholder="搜索内容、用户、话题"
@@ -202,6 +212,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { useUserStore } from '@/store/user'
 import { postApi, userApi, topicApi, followApi } from '@/api'
 import { ElMessage } from 'element-plus'
+import { ArrowLeft, Search, Loading, DocumentRemove, UserRemove, Collection, Heart, ChatDotRound, User } from '@element-plus/icons-vue'
 import AppHeader from '@/components/AppHeader.vue'
 
 const router = useRouter()
@@ -408,6 +419,14 @@ const goToTopicDetail = (topicId) => {
   router.push(`/home?topicId=${topicId}`)
 }
 
+const goBack = () => {
+  if (window.history.length > 1) {
+    router.back()
+  } else {
+    router.push('/home')
+  }
+}
+
 onMounted(() => {
   const keyword = route.query.keyword
   if (keyword) {
@@ -427,6 +446,32 @@ onMounted(() => {
 .search-header {
   padding: 16px;
   margin: 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  
+  .search-header-left {
+    flex-shrink: 0;
+  }
+  
+  .back-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+    
+    &:hover {
+      background-color: #f5f5f5;
+    }
+  }
+  
+  :deep(.el-input) {
+    flex: 1;
+  }
 }
 
 .search-tips {
